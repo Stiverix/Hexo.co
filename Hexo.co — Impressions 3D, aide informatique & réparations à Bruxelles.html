@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hexo.co — Impressions 3D, aide numérique &amp; réparations à Bruxelles</title>
+    <meta name="description" content="Hexo.co à Bruxelles : réparations électroniques, aide informatique sans jargon et impressions 3D sur mesure. Diagnostic gratuit, pièces au prix réel et main-d'œuvre libre.">
+
+    <!-- Open Graph / Partage -->
+    <meta property="og:title" content="Hexo.co — Impressions 3D, aide numérique & réparations à Bruxelles">
+    <meta property="og:description" content="Diagnostic gratuit, pièces au prix réel et main-d'œuvre au choix. Service local chaleureux et transparent dans tout Bruxelles.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon vectoriel SVG Hexo.co -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 170' fill='none'%3E%3Crect width='220' height='170' rx='36' fill='%23FFFFFF'/%3E%3Cpath d='M84 36V128M84 82H138M138 36V128' stroke='%232FA8E1' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M84 34V128' stroke='%23FFFFFF' stroke-width='32' stroke-linecap='round'/%3E%3Cpath d='M84 36V128M84 82H128' stroke='%232FA8E1' stroke-width='24' stroke-linecap='round'/%3E%3Cpath d='M175 18C194 34 165 89 113 128C75 156 36 164 20 150' stroke='%23FFFFFF' stroke-width='23' stroke-linecap='round'/%3E%3Cpath d='M101 35C140 11 176 9 186 25C199 45 165 96 113 131C60 166 19 166 14 143C10 126 28 94 61 64' stroke='%231E408A' stroke-width='15' stroke-linecap='round'/%3E%3Ccircle cx='163' cy='129' r='12' fill='%232FA8E1'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts : Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        hexo: {
+                            light: '#2FA8E1',
+                            sky: '#38BDF8',
+                            deep: '#0EA5E9',
+                            royal: '#1E408A',
+                            med: '#1D4ED8',
+                            dark: '#0F172A',
+                            ink: '#111827',
+                            ice: '#F4F9FD',
+                            soft: '#EBF5FC',
+                            border: '#DCE9F5',
+                            wa: '#25D366'
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -10px rgba(30, 64, 138, 0.12)',
+                        card: '0 6px 24px -8px rgba(15, 23, 42, 0.08)',
+                        glow: '0 14px 36px -10px rgba(47, 168, 225, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #F4F9FD;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+        }
+
+        /* Fond subtil points/grille douce */
+        .bg-hexo-dots {
+            background-image: radial-gradient(rgba(47, 168, 225, 0.18) 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+        }
+
+        /* Transitions de pages via hash */
+        .page-view {
+            display: none;
+            animation: hexoFadeIn 0.28s ease-out forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes hexoFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Curseur interactif hybride */
+        input[type=range].hexo-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #94A3B8 0%, #38BDF8 40%, #2FA8E1 65%, #1E408A 100%);
+            outline: none;
+            cursor: pointer;
+        }
+        input[type=range].hexo-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #0F172A;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35), 0 0 0 2px #2FA8E1;
+            cursor: grab;
+            transition: transform 0.15s ease;
+        }
+        input[type=range].hexo-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+        input[type=range].hexo-slider::-webkit-slider-thumb:active {
+            cursor: grabbing;
+            transform: scale(0.98);
+        }
+        input[type=range].hexo-slider::-moz-range-thumb {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #0F172A;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35), 0 0 0 2px #2FA8E1;
+            cursor: grab;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-hexo-light selection:text-white">
+
+    <!-- ================= BARRE DE NAVIGATION FIXE ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hexo-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo SVG fidèle + Mot-symbole Hexo.co -->
+                <a href="#accueil" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-12 h-10 flex items-center justify-center rounded-xl bg-white border border-hexo-border p-1 shadow-sm group-hover:border-hexo-light transition">
+                        <svg viewBox="0 0 220 170" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Hexo.co">
+                            <!-- Lettre H bleu clair -->
+                            <path d="M84 36V128" stroke="#2FA8E1" stroke-width="24" stroke-linecap="round"/>
+                            <path d="M84 82H138" stroke="#2FA8E1" stroke-width="22" stroke-linecap="round"/>
+                            <path d="M138 36V128" stroke="#2FA8E1" stroke-width="24" stroke-linecap="round"/>
+                            <!-- Passage devant/derrière de l'anneau -->
+                            <path d="M84 34V128" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round"/>
+                            <path d="M84 36V128" stroke="#2FA8E1" stroke-width="24" stroke-linecap="round"/>
+                            <path d="M84 82H128" stroke="#2FA8E1" stroke-width="22" stroke-linecap="round"/>
+                            <!-- Anneau orbital incliné bleu roi -->
+                            <path d="M175 18C194 34 165 89 113 128C75 156 36 164 20 150" stroke="#FFFFFF" stroke-width="23" stroke-linecap="round"/>
+                            <path d="M101 35C140 11 176 9 186 25C199 45 165 96 113 131C60 166 19 166 14 143C10 126 28 94 61 64" stroke="#1E408A" stroke-width="15" stroke-linecap="round"/>
+                            <!-- Point signature bleu clair -->
+                            <circle cx="163" cy="129" r="12" fill="#2FA8E1"/>
+                        </svg>
+                    </div>
+                    <span class="font-display font-extrabold text-2xl tracking-tight text-hexo-dark">
+                        Hexo<span class="text-hexo-light">.co</span>
+                    </span>
+                </a>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden lg:flex items-center gap-1.5 bg-hexo-ice p-1.5 rounded-2xl border border-hexo-border" aria-label="Navigation principale">
+                    <a href="#accueil" id="nav-accueil" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition bg-hexo-dark text-white shadow-sm">
+                        Accueil
+                    </a>
+                    <a href="#impressions-3d" id="nav-impressions-3d" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition text-slate-600 hover:text-hexo-dark hover:bg-white">
+                        Impressions 3D
+                    </a>
+                    <a href="#aide-numerique" id="nav-aide-numerique" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition text-slate-600 hover:text-hexo-dark hover:bg-white">
+                        Aide Numérique
+                    </a>
+                    <a href="#reparations" id="nav-reparations" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition text-slate-600 hover:text-hexo-dark hover:bg-white">
+                        Réparations
+                    </a>
+                </nav>
+
+                <!-- Bouton principal WhatsApp Desktop -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <button onclick="openContactModal('Demande de renseignements')" class="inline-flex items-center gap-2 bg-hexo-wa hover:brightness-95 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition shadow-sm">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Menu hamburger mobile -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-hexo-border bg-white text-hexo-dark hover:bg-hexo-ice focus:outline-none" aria-label="Ouvrir le menu">
+                    <svg id="burger-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="burger-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-hexo-border px-4 py-4 space-y-2 shadow-lg">
+            <a href="#accueil" onclick="toggleMobileMenu()" id="mnav-accueil" class="mnav-link block px-4 py-3 rounded-xl text-sm font-semibold bg-hexo-dark text-white">Accueil</a>
+            <a href="#impressions-3d" onclick="toggleMobileMenu()" id="mnav-impressions-3d" class="mnav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-hexo-soft">Impressions 3D</a>
+            <a href="#aide-numerique" onclick="toggleMobileMenu()" id="mnav-aide-numerique" class="mnav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-hexo-soft">Aide Numérique</a>
+            <a href="#reparations" onclick="toggleMobileMenu()" id="mnav-reparations" class="mnav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-hexo-soft">Réparations</a>
+            <div class="pt-2">
+                <button onclick="toggleMobileMenu(); openContactModal('Demande via mobile')" class="w-full py-3 px-4 rounded-xl bg-hexo-wa text-white font-semibold text-sm transition shadow-sm">
+                    Écrire sur WhatsApp
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!--                          PAGE 1 : ACCUEIL                             -->
+    <!-- ===================================================================== -->
+    <main id="page-accueil" class="page-view active flex-grow">
+
+        <!-- 1. HERO SECTION -->
+        <section class="relative bg-white bg-hexo-dots border-b border-hexo-border overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-hexo-light/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-hexo-royal/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Texte principal -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-hexo-soft border border-hexo-border text-hexo-royal text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-hexo-light"></span>
+                            <span>Atelier tech local · <span id="hero-city">Bruxelles</span></span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-hexo-dark leading-[1.12] tracking-tight">
+                            Réparations, aide informatique et <span class="text-hexo-light">impressions 3D</span> à Bruxelles.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                            Chez <strong class="text-hexo-dark">Hexo.co</strong>, pas de devis gonflés ni de jargon incompréhensible. Le diagnostic est gratuit, les pièces sont au prix réel, et pour le travail… vous choisissez le prix.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <button onclick="openContactModal('Premier contact — Hexo.co')" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-hexo-dark hover:bg-hexo-royal text-white font-semibold text-sm sm:text-base transition shadow-glow">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                <span>Écrire sur WhatsApp</span>
+                            </button>
+                            <a href="#nos-services" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white hover:bg-hexo-soft text-hexo-dark font-semibold text-sm sm:text-base border border-hexo-border transition shadow-sm">
+                                <span>Découvrir les services</span>
+                                <svg class="w-4 h-4 text-hexo-light" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Carte flottante droite -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl bg-gradient-to-br from-hexo-dark via-slate-900 to-hexo-royal p-7 sm:p-8 text-white shadow-soft border border-white/10">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-6">
+                                <span class="font-display font-bold text-lg">L'essentiel en 3 points</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-hexo-light/20 text-hexo-sky border border-hexo-light/30">Simple &amp; clair</span>
+                            </div>
+
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-hexo-light/20 border border-hexo-light/30 text-hexo-sky flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    </div>
+                                    <div>
+                                        <h2 class="font-display font-bold text-base">Diagnostic gratuit</h2>
+                                        <p class="text-sm text-slate-300 mt-0.5 leading-relaxed">Je regarde ce qui ne va pas et je vous explique la solution avant tout engagement.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-hexo-light/20 border border-hexo-light/30 text-hexo-sky flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                                    </div>
+                                    <div>
+                                        <h2 class="font-display font-bold text-base">Pièces au prix réel</h2>
+                                        <p class="text-sm text-slate-300 mt-0.5 leading-relaxed">Écrans, batteries ou filament : aucune marge cachée, tout est validé ensemble.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-hexo-light/20 border border-hexo-light/30 text-hexo-sky flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    </div>
+                                    <div>
+                                        <h2 class="font-display font-bold text-base">Déplacements dans tout Bruxelles</h2>
+                                        <p class="text-sm text-slate-300 mt-0.5 leading-relaxed">Les 19 communes couvertes, ou dépôt/retrait simple selon ce qui vous arrange.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NOS 3 SERVICES -->
+        <section id="nos-services" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-hexo-light">Services</p>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-hexo-dark mt-1">Comment puis-je vous aider ?</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">
+                    Chaque service dispose de sa propre page avec tous les détails pratiques et un formulaire rapide vers WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Carte 1 : Impressions 3D -->
+                <a href="#impressions-3d" class="group bg-white rounded-3xl border border-hexo-border hover:border-hexo-light p-7 shadow-card hover:shadow-soft transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-hexo-soft text-hexo-light flex items-center justify-center mb-6 group-hover:bg-gradient-to-br group-hover:from-hexo-light group-hover:to-hexo-deep group-hover:text-white transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-hexo-dark mb-2.5">Impressions 3D</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Filaments <strong>PLA, PETG, SILK et Bois</strong>. Envoyez votre fichier ou simplement un lien <strong>MakerWorld</strong> et je lance l'impression.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 text-sm font-bold text-hexo-royal group-hover:text-hexo-light transition">
+                        <span>Explorer la page 3D</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+
+                <!-- Carte 2 : Aide Numérique -->
+                <a href="#aide-numerique" class="group bg-white rounded-3xl border border-hexo-border hover:border-hexo-royal p-7 shadow-card hover:shadow-soft transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-hexo-soft text-hexo-royal flex items-center justify-center mb-6 group-hover:bg-hexo-royal group-hover:text-white transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-hexo-dark mb-2.5">Aide Numérique</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Installation <strong>Windows</strong>, PC lent, comptes bloqués, <strong>Linux</strong> et accompagnement / cours sans jargon.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 text-sm font-bold text-hexo-royal group-hover:text-hexo-light transition">
+                        <span>Voir l'aide numérique</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+
+                <!-- Carte 3 : Réparations Électroniques -->
+                <a href="#reparations" class="group bg-white rounded-3xl border border-hexo-border hover:border-hexo-dark p-7 shadow-card hover:shadow-soft transition-all duration-200 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-hexo-soft text-hexo-dark flex items-center justify-center mb-6 group-hover:bg-hexo-dark group-hover:text-white transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-hexo-dark mb-2.5">Réparations Électroniques</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            <strong>Écrans cassés, batteries, soudure</strong> et télévisions. Appelez-moi avant de payer 50 € juste pour un diagnostic.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 text-sm font-bold text-hexo-royal group-hover:text-hexo-light transition">
+                        <span>Voir les réparations</span>
+                        <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. COMMENT ÇA MARCHE -->
+        <section class="py-16 bg-white border-y border-hexo-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <p class="text-xs font-bold uppercase tracking-widest text-hexo-light">Simple et direct</p>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-hexo-dark mt-1">Comment ça marche</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <div class="bg-hexo-ice rounded-3xl p-7 border border-hexo-border relative">
+                        <div class="w-11 h-11 rounded-2xl bg-hexo-dark text-white font-display font-bold text-lg flex items-center justify-center mb-5 shadow-sm">1</div>
+                        <h3 class="font-display font-bold text-lg text-hexo-dark mb-2">Vous m'écrivez sur WhatsApp</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Une photo de la panne, un lien MakerWorld ou une description rapide : pas besoin de termes techniques.
+                        </p>
+                    </div>
+
+                    <div class="bg-hexo-ice rounded-3xl p-7 border border-hexo-border relative">
+                        <div class="w-11 h-11 rounded-2xl bg-hexo-light text-white font-display font-bold text-lg flex items-center justify-center mb-5 shadow-sm">2</div>
+                        <h3 class="font-display font-bold text-lg text-hexo-dark mb-2">Diagnostic gratuit &amp; explication claire</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Je regarde le souci et je vous annonce avant tout le prix réel des éventuelles pièces ou de la matière.
+                        </p>
+                    </div>
+
+                    <div class="bg-hexo-ice rounded-3xl p-7 border border-hexo-border relative">
+                        <div class="w-11 h-11 rounded-2xl bg-hexo-royal text-white font-display font-bold text-lg flex items-center justify-center mb-5 shadow-sm">3</div>
+                        <h3 class="font-display font-bold text-lg text-hexo-dark mb-2">Intervention &amp; paiement libre</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Je répare, j'imprime ou j'installe ; vous payez la main-d'œuvre ce que vous estimez adapté.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MON HISTOIRE / QUI SUIS-JE ? -->
+        <section class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border border-hexo-border shadow-card overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Visuel / Avatar Matei -->
+                    <div class="lg:col-span-4 bg-gradient-to-br from-hexo-light via-hexo-deep to-hexo-royal p-8 sm:p-10 text-white flex flex-col justify-between items-start">
+                        <div class="space-y-4">
+                            <!-- Monogramme stylé (facile à remplacer par une photo en décommentant la balise <img>) -->
+                            <div class="w-20 h-20 rounded-2xl bg-white/15 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center shadow-lg overflow-hidden">
+                                <!-- <img src="matei.jpg" alt="Matei — Hexo.co" class="w-full h-full object-cover"> -->
+                                <span class="font-display font-extrabold text-3xl tracking-tight">M<span class="text-hexo-dark">.</span></span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-2xl">Matei</h3>
+                                <p class="text-sky-100 text-sm font-medium">16 ans · 4e secondaire · Bruxelles</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-white/20 w-full">
+                            <p class="text-xs uppercase tracking-wider font-semibold text-sky-100">Fondateur de Hexo.co</p>
+                            <p class="text-sm text-white/90 mt-1">Instructeur programmation chez Logiscool</p>
+                        </div>
+                    </div>
+
+                    <!-- Récit & 3 repères -->
+                    <div class="lg:col-span-8 p-8 sm:p-10 flex flex-col justify-center space-y-6">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-hexo-light mb-2">Qui est derrière Hexo.co ?</p>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-hexo-dark leading-snug">
+                                « Salut, moi c'est Matei. J'ai 16 ans, je suis en 4e secondaire à Bruxelles et je fais tourner Hexo.co autour de ma passion : comprendre, réparer et construire avec la tech. »
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-hexo-ice border border-hexo-border">
+                                <p class="font-display font-bold text-sm text-hexo-dark mb-1">Depuis mes 11 ans</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">5 ans de pratique à démonter, souder, apprendre Linux et la programmation.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-hexo-ice border border-hexo-border">
+                                <p class="font-display font-bold text-sm text-hexo-dark mb-1">Instructeur chez Logiscool</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">J'enseigne le code aux jeunes — je sais expliquer simplement, avec patience et sans jargon.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-hexo-ice border border-hexo-border">
+                                <p class="font-display font-bold text-sm text-hexo-dark mb-1">Une alternative accessible</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">J'en avais assez de voir des devis de 150 € pour de petites réparations. Ici, tout est transparent.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TARIFICATION & CURSEUR INTERACTIF HYBRIDE -->
+        <section id="tarification" class="py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <p class="text-xs font-bold uppercase tracking-widest text-hexo-light">Transparence</p>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-hexo-dark mt-1">La règle de la maison</h2>
+            </div>
+
+            <!-- 2 colonnes ultra limpides : Pièces vs Main-d'œuvre -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                <div class="bg-white rounded-2xl border border-hexo-border p-6 shadow-sm">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-hexo-royal bg-hexo-soft px-3 py-1 rounded-full mb-3">
+                        Pièces &amp; Matériel
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-hexo-dark mb-1.5">Au prix réel</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Toujours annoncé et validé avant toute intervention : écrans, batteries, composants ou filament pour les grosses impressions 3D.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-hexo-border p-6 shadow-sm">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-hexo-light bg-hexo-soft px-3 py-1 rounded-full mb-3">
+                        Main-d'œuvre
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-hexo-dark mb-1.5">Vous choisissez</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Le diagnostic est toujours gratuit. Pour le temps passé et le savoir-faire, vous décidez librement selon votre budget et la valeur du service.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Curseur interactif hybride -->
+            <div class="bg-white rounded-3xl border border-hexo-border shadow-card overflow-hidden">
+                <div class="bg-gradient-to-r from-hexo-dark via-slate-900 to-hexo-royal text-white p-6 sm:p-8">
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl">Et pour vous, ça vaut combien ?</h3>
+                    <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+                        Sélectionnez un service pour avoir un repère concret en pourcentage du prix du marché et en euros.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-7">
+                    <!-- Pilules de sélection de service -->
+                    <div class="flex flex-wrap gap-2.5" id="service-pills">
+                        <button type="button" onclick="selectPricingService('aide', this)" class="pricing-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-hexo-dark text-white border-hexo-dark shadow-sm">
+                            Aide numérique (réf. ~50 €)
+                        </button>
+                        <button type="button" onclick="selectPricingService('ecran', this)" class="pricing-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-hexo-ice text-slate-700 border-hexo-border hover:border-hexo-light">
+                            Réparation d'écran (réf. ~100 €)
+                        </button>
+                        <button type="button" onclick="selectPricingService('diag', this)" class="pricing-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-hexo-ice text-slate-700 border-hexo-border hover:border-hexo-light">
+                            Diagnostic express (réf. ~50 €)
+                        </button>
+                        <button type="button" onclick="selectPricingService('print3d', this)" class="pricing-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-hexo-ice text-slate-700 border-hexo-border hover:border-hexo-light">
+                            Petite impression 3D (réf. ~20 €)
+                        </button>
+                    </div>
+
+                    <!-- Note contextuelle (ex: + pièce pour écran) -->
+                    <p id="pricing-note" class="hidden text-xs font-medium text-hexo-royal bg-hexo-soft border border-hexo-border rounded-xl px-4 py-2.5"></p>
+
+                    <!-- Résultat dynamique -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-hexo-ice rounded-2xl p-6 border border-hexo-border">
+                        <div class="md:col-span-5 flex items-baseline gap-4 md:border-r md:border-hexo-border md:pr-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Repère</span>
+                                <p id="slider-percent-display" class="font-display font-extrabold text-4xl text-hexo-dark">60 %</p>
+                            </div>
+                            <div class="pl-4 border-l border-hexo-border">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Main-d'œuvre</span>
+                                <p id="slider-euro-display" class="font-display font-extrabold text-4xl text-hexo-light">30 €</p>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-7 space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="slider-tier-badge" class="font-display font-bold text-lg text-hexo-dark">Tarif accessible</span>
+                                <span id="slider-compare-badge" class="text-xs font-semibold text-hexo-royal bg-white border border-hexo-border px-2.5 py-0.5 rounded-full">vs ~50 € ailleurs</span>
+                            </div>
+                            <p id="slider-tier-desc" class="text-sm text-slate-600 leading-relaxed">
+                                L'équilibre habituel, pratique et apprécié.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Slider 0% à 125% -->
+                    <div class="space-y-2">
+                        <input
+                            type="range"
+                            id="hexo-price-slider"
+                            min="0"
+                            max="125"
+                            step="5"
+                            value="60"
+                            class="hexo-slider"
+                            oninput="updateSliderUI(this.value)"
+                            aria-label="Curseur de tarification libre en pourcentage"
+                        >
+                        <div class="flex justify-between text-xs font-semibold text-slate-500 px-0.5">
+                            <button type="button" onclick="setSliderValue(0)" class="hover:text-hexo-dark transition">0 %</button>
+                            <button type="button" onclick="setSliderValue(35)" class="hover:text-hexo-dark transition">35 %</button>
+                            <button type="button" onclick="setSliderValue(60)" class="text-hexo-light font-bold hover:underline">60 %</button>
+                            <button type="button" onclick="setSliderValue(100)" class="hover:text-hexo-dark transition">100 %</button>
+                            <button type="button" onclick="setSliderValue(125)" class="hover:text-hexo-dark transition">125 %</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                        <p class="text-xs text-slate-500">
+                            Aucun piège ni pression : ce curseur sert simplement à vous donner un repère concret.
+                        </p>
+                        <button onclick="sendSliderWhatsApp()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-hexo-light hover:bg-hexo-royal text-white font-semibold text-sm transition shrink-0">
+                            <span>En discuter sur WhatsApp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INFOS PRATIQUES & DÉPLACEMENTS À BRUXELLES -->
+        <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-hexo-soft rounded-3xl border border-hexo-border p-7 sm:p-9">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-hexo-royal text-white flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl text-hexo-dark">Infos pratiques &amp; déplacements</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-5 border border-hexo-border">
+                        <h3 class="font-display font-bold text-base text-hexo-dark mb-1.5">Zone d'intervention</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Déplacements dans <strong>tout Bruxelles (19 communes)</strong>, ou dépôt/retrait simple selon ce qui vous arrange.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-hexo-border">
+                        <h3 class="font-display font-bold text-base text-hexo-dark mb-1.5">Frais de déplacement</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Je me déplace partout à Bruxelles. Pour les localisations plus éloignées, un petit supplément de déplacement peut s'ajouter — toujours précisé à l'avance avant de confirmer.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-hexo-border">
+                        <h3 class="font-display font-bold text-base text-hexo-dark mb-1.5">Disponibilités</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Réponse rapide sur WhatsApp ; interventions en fin de journée, le mercredi après-midi ou le week-end selon l'horaire scolaire.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. POUR LES PARENTS & POUR LES JEUNES -->
+        <section class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Parents -->
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 sm:p-8 shadow-card flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-hexo-royal bg-hexo-soft px-3 py-1 rounded-full mb-4">Pour les parents</span>
+                        <h3 class="font-display font-bold text-2xl text-hexo-dark mb-2.5">Diagnostic gratuit, expliqué clairement.</h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                            Je vous dis exactement ce qui ne va pas et combien coûtent d'éventuelles pièces avant qu'on parle de paiement.
+                        </p>
+                    </div>
+                    <button onclick="openContactModal('Question de parent — Hexo.co')" class="inline-flex items-center gap-2 self-start px-5 py-2.5 rounded-xl bg-hexo-dark hover:bg-hexo-royal text-white font-semibold text-sm transition">
+                        <span>Poser une question sur WhatsApp</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+
+                <!-- Jeunes / Proches -->
+                <div class="bg-gradient-to-br from-hexo-dark to-hexo-royal text-white rounded-3xl p-7 sm:p-8 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-hexo-sky bg-white/10 border border-white/20 px-3 py-1 rounded-full mb-4">Pour les jeunes &amp; proches</span>
+                        <h3 class="font-display font-bold text-2xl mb-2.5">Un ordi qui rame à la maison ?</h3>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
+                            Une panne ou une idée d'impression 3D ? Partage facilement l'info à tes parents avec un message déjà prêt.
+                        </p>
+                    </div>
+                    <button id="btn-copy-parents" onclick="copyParentMessage()" class="inline-flex items-center justify-center gap-2 self-start px-5 py-3 rounded-xl bg-hexo-light hover:bg-white text-hexo-dark font-bold text-sm transition shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span id="btn-copy-parents-text">Copier un message</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. RÉALISATIONS RÉCENTES -->
+        <section class="py-14 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-hexo-light">Atelier</p>
+                    <h2 class="font-display font-extrabold text-3xl text-hexo-dark mt-1">Réalisations récentes</h2>
+                </div>
+                <a id="ig-examples-btn" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-hexo-royal hover:text-hexo-light transition">
+                    <span>Voir plus d'exemples sur Instagram</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Carte 1 -->
+                <div class="rounded-3xl bg-gradient-to-br from-hexo-dark to-slate-800 p-7 text-white border border-slate-700/60 flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-hexo-light/20 text-hexo-sky flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 text-slate-300">Photo avant / après à ajouter</span>
+                    </div>
+                    <div class="mt-8">
+                        <h3 class="font-display font-bold text-lg">Réparation écran &amp; batterie</h3>
+                        <p class="text-xs text-slate-300 mt-1">Remplacement propre avec pièce au prix réel et tests complets.</p>
+                    </div>
+                </div>
+
+                <!-- Carte 2 -->
+                <div class="rounded-3xl bg-gradient-to-br from-hexo-royal to-hexo-light p-7 text-white flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-white/20 text-white flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        </div>
+                        <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/15 text-white">Photo avant / après à ajouter</span>
+                    </div>
+                    <div class="mt-8">
+                        <h3 class="font-display font-bold text-lg">Impression 3D sur mesure</h3>
+                        <p class="text-xs text-sky-100 mt-1">Pièces pratiques du quotidien et modèles personnalisés en PLA ou PETG.</p>
+                    </div>
+                </div>
+
+                <!-- Carte 3 -->
+                <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-hexo-royal to-slate-900 p-7 text-white border border-slate-700/60 flex flex-col justify-between min-h-[210px]">
+                    <div class="flex items-center justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-hexo-sky/20 text-hexo-sky flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/10 text-slate-300">Photo avant / après à ajouter</span>
+                    </div>
+                    <div class="mt-8">
+                        <h3 class="font-display font-bold text-lg">Remise à neuf PC / Linux</h3>
+                        <p class="text-xs text-slate-300 mt-1">Installation propre et optimisation pour retrouver un ordinateur fluide.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!--                       PAGE 2 : IMPRESSIONS 3D                         -->
+    <!-- ===================================================================== -->
+    <main id="page-impressions-3d" class="page-view flex-grow">
+        <!-- En-tête -->
+        <section class="bg-gradient-to-br from-hexo-royal via-hexo-med to-hexo-light text-white py-14 sm:py-18">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <a href="#accueil" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-100 hover:text-white mb-5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    Accueil
+                </a>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">Impressions 3D sur mesure</h1>
+                <p class="text-sky-100 text-base sm:text-lg mt-3 max-w-2xl leading-relaxed">
+                    Besoin d'impressions 3D ? Ça ne pourrait pas être plus simple ! Que vous ayez déjà un modèle ou simplement une idée, je m'occupe de l'impression.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+            <!-- CARTE MISE EN VALEUR MAKERWORLD -->
+            <div class="rounded-3xl bg-hexo-dark text-white p-7 sm:p-10 shadow-soft border border-hexo-light/40 relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-hexo-light/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+                    <div class="space-y-3 max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-hexo-light/20 border border-hexo-light/40 text-hexo-sky text-xs font-bold uppercase tracking-wider">
+                            Recommandé
+                        </span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Trouvez votre modèle gratuit sur MakerWorld</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Pas encore de fichier 3D ? Explorez des milliers de modèles gratuits sur MakerWorld, choisissez l'objet qui vous plaît et envoyez-moi simplement le lien sur WhatsApp. Je vérifie la faisabilité et je lance l'impression !
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <a href="https://makerworld.com/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-hexo-light hover:bg-white text-hexo-dark font-bold text-sm sm:text-base transition shadow-glow">
+                            <span>Ouvrir MakerWorld →</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILAMENTS DISPONIBLES -->
+            <div>
+                <div class="mb-7">
+                    <p class="text-xs font-bold uppercase tracking-widest text-hexo-light">Matériaux</p>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-hexo-dark mt-1">Filaments disponibles</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- PLA -->
+                    <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-display font-extrabold text-2xl text-hexo-dark">PLA</h3>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-hexo-soft text-hexo-royal">Polyvalent</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                Le matériau polyvalent pour une utilisation générale — c'est normalement celui que vous choisirez.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><span class="w-3 h-3 rounded-full bg-red-500"></span>Rouge</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><span class="w-3 h-3 rounded-full bg-white border border-slate-300"></span>Blanc</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><span class="w-3 h-3 rounded-full bg-slate-900"></span>Noir</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-sky-400 via-purple-400 to-amber-400"></span>Multicolore</span>
+                        </div>
+                    </div>
+
+                    <!-- PETG -->
+                    <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-display font-extrabold text-2xl text-hexo-dark">PETG</h3>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-hexo-dark text-white">Haute résistance</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                Finition parfois plus lisse et impression plus durable, meilleure résistance à la chaleur/au feu et à l'eau. Recommandé pour les objets destinés à l'extérieur, à un usage intensif ou nécessitant plus de détails.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><span class="w-3 h-3 rounded-full bg-slate-900"></span>Noir</span>
+                        </div>
+                    </div>
+
+                    <!-- SILK -->
+                    <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-display font-extrabold text-2xl text-hexo-dark">SILK</h3>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-hexo-soft text-hexo-light">Brillant &amp; lisse</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                Finition brillante et encore plus lisse, idéale pour les objets décoratifs.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-sky-400 via-pink-400 to-amber-300"></span>Multicolore</span>
+                        </div>
+                    </div>
+
+                    <!-- Bois -->
+                    <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-display font-extrabold text-2xl text-hexo-dark">Bois</h3>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Décoratif uniquement</span>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                Mélange de plastique et de fibres de bois pour un rendu texturé chaleureux. <strong class="text-red-600">Attention : il est nettement moins résistant.</strong>
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50/70 border border-amber-200"><span class="w-3 h-3 rounded-full bg-amber-700"></span>Texture et couleur bois</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BANDEAU D'ATTENTION COULEUR UNIQUE -->
+            <div class="rounded-2xl bg-hexo-dark text-white p-6 border-l-4 border-amber-400 flex items-start gap-4 shadow-sm">
+                <svg class="w-6 h-6 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <div>
+                    <h3 class="font-display font-bold text-base">À savoir avant de commander</h3>
+                    <p class="text-sm text-slate-300 mt-1 leading-relaxed">
+                        Les impressions ne peuvent contenir <strong class="text-white">qu'une seule couleur</strong>. Le multicolore est parfois possible, uniquement pour des modèles très simples — demandez-moi d'abord sur WhatsApp pour vérifier.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CONFIGURATEUR INTERACTIF 3D -->
+            <div class="bg-white rounded-3xl border border-hexo-border p-7 sm:p-9 shadow-card">
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-hexo-dark mb-1.5">Configurateur de demande 3D</h2>
+                <p class="text-sm text-slate-600 mb-7">
+                    Préparez votre demande en quelques clics pour obtenir une vérification rapide sur WhatsApp.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- 1. Filament & couleurs dynamiques -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="f3d-filament" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Filament</label>
+                            <select id="f3d-filament" onchange="render3DColorSwatches()" class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm font-medium text-hexo-dark focus:outline-none focus:border-hexo-light">
+                                <option value="PLA">PLA — Polyvalent (recommandé)</option>
+                                <option value="PETG">PETG — Extérieur / résistant</option>
+                                <option value="SILK">SILK — Brillant / décoratif</option>
+                                <option value="Bois">Bois — Texture bois (fragile)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Couleur disponible</span>
+                            <div id="f3d-color-swatches" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Source du modèle -->
+                    <div>
+                        <label for="f3d-source" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Source du modèle</label>
+                        <select id="f3d-source" class="w-full md:w-1/2 rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm font-medium text-hexo-dark focus:outline-none focus:border-hexo-light">
+                            <option value="Lien MakerWorld">Lien MakerWorld</option>
+                            <option value="J'ai déjà un fichier (.STL / .3MF)">J'ai déjà un fichier (.STL / .3MF)</option>
+                            <option value="Idée sur mesure">Idée sur mesure</option>
+                        </select>
+                    </div>
+
+                    <!-- 3. Lien / description & commune -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="f3d-link" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Lien MakerWorld ou description (optionnel)</label>
+                            <input type="text" id="f3d-link" placeholder="https://makerworld.com/... ou dimensions / usage" class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm text-hexo-dark focus:outline-none focus:border-hexo-light">
+                        </div>
+                        <div>
+                            <label for="f3d-commune" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Commune à Bruxelles / retrait (optionnel)</label>
+                            <input type="text" id="f3d-commune" placeholder="Ex : Woluwe-Saint-Lambert, Ixelles, retrait..." class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm text-hexo-dark focus:outline-none focus:border-hexo-light">
+                        </div>
+                    </div>
+
+                    <!-- Boutons d'action -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="submit3DRequest('whatsapp')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-hexo-wa hover:brightness-95 text-white font-bold text-sm transition shadow-sm">
+                            <span>Envoyer ma demande sur WhatsApp</span>
+                        </button>
+                        <button onclick="submit3DRequest('copy')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-hexo-ice hover:bg-hexo-soft text-hexo-dark border border-hexo-border font-semibold text-sm transition">
+                            <span>Copier le récapitulatif</span>
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-slate-500">
+                        Rappel : coût du filament/matière au prix réel pour les grosses pièces, et main-d'œuvre au choix.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!--                       PAGE 3 : AIDE NUMÉRIQUE                         -->
+    <!-- ===================================================================== -->
+    <main id="page-aide-numerique" class="page-view flex-grow">
+        <section class="bg-gradient-to-br from-hexo-dark via-hexo-royal to-hexo-med text-white py-14 sm:py-18">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <a href="#accueil" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-200 hover:text-white mb-5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    Accueil
+                </a>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">Aide numérique sans jargon</h1>
+                <p class="text-sky-100 text-base sm:text-lg mt-3 max-w-2xl leading-relaxed">
+                    Un problème avec votre compte Microsoft, un PC devenu lent ou besoin d'un coup de main sur ordinateur ? Je viens vous aider et je vous explique simplement.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- 6 cartes de services -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <span class="text-xs font-bold uppercase tracking-wider text-hexo-light">01</span>
+                    <h3 class="font-display font-bold text-lg text-hexo-dark mt-2 mb-2">Installer ou réinstaller Windows</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Installation propre de zéro, pilotes à jour et installation des logiciels essentiels.</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <span class="text-xs font-bold uppercase tracking-wider text-hexo-light">02</span>
+                    <h3 class="font-display font-bold text-lg text-hexo-dark mt-2 mb-2">Ordinateur lent &amp; nettoyage</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Suppression de virus et programmes inutiles, tri des applis au démarrage, remise en forme.</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <span class="text-xs font-bold uppercase tracking-wider text-hexo-light">03</span>
+                    <h3 class="font-display font-bold text-lg text-hexo-dark mt-2 mb-2">Comptes, e-mails &amp; mots de passe</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Compte Microsoft bloqué, configuration mail, sauvegardes et réglages utiles.</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <span class="text-xs font-bold uppercase tracking-wider text-hexo-light">04</span>
+                    <h3 class="font-display font-bold text-lg text-hexo-dark mt-2 mb-2">Accompagnement &amp; cours sans jargon</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Word, navigation web, e-mail, téléphone ou tablette. Des explications patientes et concrètes, aussi pensées pour les seniors et grands-parents.</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <span class="text-xs font-bold uppercase tracking-wider text-hexo-light">05</span>
+                    <h3 class="font-display font-bold text-lg text-hexo-dark mt-2 mb-2">Linux &amp; systèmes alternatifs</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Redonner une seconde vie à un vieux PC, installation propre de Linux (Ubuntu / Mint) et prise en main.</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <span class="text-xs font-bold uppercase tracking-wider text-hexo-light">06</span>
+                    <h3 class="font-display font-bold text-lg text-hexo-dark mt-2 mb-2">Initiation programmation &amp; dépannage avancé</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Basé sur l'expérience d'instructeur Logiscool — aide logique, outils de dev ou réglages techniques.</p>
+                </div>
+            </div>
+
+            <!-- Sélecteur interactif de besoin -->
+            <div class="bg-white rounded-3xl border border-hexo-border p-7 sm:p-9 shadow-card">
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-hexo-dark mb-1.5">Sélectionner mon besoin</h2>
+                <p class="text-sm text-slate-600 mb-6">Cochez les éléments concernés pour préparer un message WhatsApp clair.</p>
+
+                <div class="space-y-6">
+                    <div>
+                        <label for="aide-device" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Appareil concerné</label>
+                        <select id="aide-device" class="w-full md:w-1/2 rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm font-medium text-hexo-dark focus:outline-none focus:border-hexo-light">
+                            <option value="PC Windows">PC Windows</option>
+                            <option value="PC Linux">PC Linux</option>
+                            <option value="Smartphone / Tablette">Smartphone / Tablette</option>
+                            <option value="Plusieurs appareils">Plusieurs appareils</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Problèmes / besoins</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-hexo-ice border border-hexo-border cursor-pointer hover:border-hexo-light transition">
+                                <input type="checkbox" value="Installation Windows" class="aide-check w-4 h-4 accent-hexo-light">
+                                <span class="text-sm font-medium text-hexo-dark">Installation Windows</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-hexo-ice border border-hexo-border cursor-pointer hover:border-hexo-light transition">
+                                <input type="checkbox" value="PC lent / nettoyage" class="aide-check w-4 h-4 accent-hexo-light">
+                                <span class="text-sm font-medium text-hexo-dark">PC lent / nettoyage</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-hexo-ice border border-hexo-border cursor-pointer hover:border-hexo-light transition">
+                                <input type="checkbox" value="Compte / e-mail / mot de passe" class="aide-check w-4 h-4 accent-hexo-light">
+                                <span class="text-sm font-medium text-hexo-dark">Comptes &amp; e-mails</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-hexo-ice border border-hexo-border cursor-pointer hover:border-hexo-light transition">
+                                <input type="checkbox" value="Cours / accompagnement sans jargon" class="aide-check w-4 h-4 accent-hexo-light">
+                                <span class="text-sm font-medium text-hexo-dark">Cours sans jargon</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-hexo-ice border border-hexo-border cursor-pointer hover:border-hexo-light transition">
+                                <input type="checkbox" value="Installation Linux" class="aide-check w-4 h-4 accent-hexo-light">
+                                <span class="text-sm font-medium text-hexo-dark">Linux &amp; seconde vie</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-hexo-ice border border-hexo-border cursor-pointer hover:border-hexo-light transition">
+                                <input type="checkbox" value="Initiation programmation" class="aide-check w-4 h-4 accent-hexo-light">
+                                <span class="text-sm font-medium text-hexo-dark">Programmation / technique</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="aide-details" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Détails rapides (optionnel)</label>
+                            <input type="text" id="aide-details" placeholder="Ex : blocage au démarrage, compte Microsoft..." class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm text-hexo-dark focus:outline-none focus:border-hexo-light">
+                        </div>
+                        <div>
+                            <label for="aide-commune" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Commune à Bruxelles (optionnel)</label>
+                            <input type="text" id="aide-commune" placeholder="Ex : Uccle, Schaerbeek, Etterbeek..." class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm text-hexo-dark focus:outline-none focus:border-hexo-light">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <button onclick="submitAideRequest()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-hexo-wa hover:brightness-95 text-white font-bold text-sm transition shadow-sm">
+                            <span>Envoyer sur WhatsApp</span>
+                        </button>
+                        <p class="text-xs text-slate-500">
+                            Déplacement partout à Bruxelles — supplément éventuel annoncé d'avance pour les communes éloignées.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!--                       PAGE 4 : RÉPARATIONS                            -->
+    <!-- ===================================================================== -->
+    <main id="page-reparations" class="page-view flex-grow">
+        <section class="bg-gradient-to-br from-hexo-dark via-slate-900 to-hexo-royal text-white py-14 sm:py-18">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <a href="#accueil" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-hexo-sky hover:text-white mb-5 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    Accueil
+                </a>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">Réparations électroniques</h1>
+                <p class="text-slate-300 text-base sm:text-lg mt-3 max-w-2xl leading-relaxed">
+                    Je soude, remplace et répare une large gamme d'appareils. Appelez-moi avant de payer 50 € juste pour un diagnostic — je regarde gratuitement.
+                </p>
+            </div>
+        </section>
+
+        <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- 4 cartes de domaines -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <h3 class="font-display font-bold text-xl text-hexo-dark mb-2">Écrans cassés</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Smartphones, PC portables — remplacement soigné de la dalle ou du bloc écran.</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <h3 class="font-display font-bold text-xl text-hexo-dark mb-2">Batteries &amp; alimentation</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Batterie de téléphone ou PC qui ne tient plus la charge, connecteurs de charge défectueux.</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <h3 class="font-display font-bold text-xl text-hexo-dark mb-2">Soudure &amp; composants</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Petits circuits, câbles, connexions, faux contacts et diagnostic de panne matérielle.</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-hexo-border p-7 shadow-card">
+                    <h3 class="font-display font-bold text-xl text-hexo-dark mb-2">TV &amp; appareils du quotidien</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Télévision qui ne s'allume plus, périphériques, consoles et vérifications matérielles.</p>
+                </div>
+            </div>
+
+            <!-- Comparatif transparent -->
+            <div class="bg-white rounded-3xl border border-hexo-border p-7 sm:p-9 shadow-card">
+                <p class="text-xs font-bold uppercase tracking-widest text-hexo-light mb-2">Comparatif transparent</p>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-hexo-dark mb-6">
+                    Exemple concret : un écran dont la pièce coûte <span class="text-hexo-light">50 €</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Réparateur classique</p>
+                        <p class="font-display font-extrabold text-3xl text-slate-500 mt-2">~150 €</p>
+                        <p class="text-sm text-slate-600 mt-2">Pièce avec marge + forfait élevé + diagnostic parfois payant (~50 €).</p>
+                    </div>
+                    <div class="rounded-2xl bg-hexo-soft border-2 border-hexo-light p-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-hexo-royal">Hexo.co</p>
+                        <p class="font-display font-extrabold text-3xl text-hexo-dark mt-2">~65 € au total</p>
+                        <p class="text-sm text-slate-700 mt-2">Pièce <strong>50 € au prix réel</strong> + main-d'œuvre libre (ex. ~15 € suggérés).</p>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Les pièces détachées sont toujours commandées au prix réel et validées ensemble avant la réparation. Le diagnostic initial est offert (vs ~50 € ailleurs).
+                </p>
+            </div>
+
+            <!-- Outil de diagnostic express gratuit -->
+            <div class="bg-white rounded-3xl border border-hexo-border p-7 sm:p-9 shadow-card">
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-hexo-dark mb-1.5">Diagnostic express gratuit</h2>
+                <p class="text-sm text-slate-600 mb-7">Décrivez l'appareil et le souci pour obtenir un premier avis sans engagement.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                    <div>
+                        <label for="rep-device" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Type d'appareil</label>
+                        <select id="rep-device" class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm font-medium text-hexo-dark focus:outline-none focus:border-hexo-light">
+                            <option value="Smartphone / Tablette">Smartphone / Tablette</option>
+                            <option value="PC portable / Ordinateur">PC portable / Ordinateur</option>
+                            <option value="Télévision / Écran">Télévision / Écran</option>
+                            <option value="Console / Manette">Console / Manette</option>
+                            <option value="Autre appareil électronique">Autre appareil électronique</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rep-symptom" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Symptôme</label>
+                        <select id="rep-symptom" class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm font-medium text-hexo-dark focus:outline-none focus:border-hexo-light">
+                            <option value="Écran fissuré / noir">Écran fissuré / noir</option>
+                            <option value="Ne s'allume plus">Ne s'allume plus</option>
+                            <option value="Batterie faible">Batterie faible</option>
+                            <option value="Port de charge / soudure">Port de charge / soudure</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="rep-model" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Modèle si connu (optionnel)</label>
+                        <input type="text" id="rep-model" placeholder="Ex : iPhone 12, HP Pavilion, TV Samsung..." class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm text-hexo-dark focus:outline-none focus:border-hexo-light">
+                    </div>
+                    <div>
+                        <label for="rep-commune" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Commune à Bruxelles (optionnel)</label>
+                        <input type="text" id="rep-commune" placeholder="Ex : Woluwe, Ixelles, Auderghem..." class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-4 py-3 text-sm text-hexo-dark focus:outline-none focus:border-hexo-light">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="submitRepairRequest()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-hexo-wa hover:brightness-95 text-white font-bold text-sm transition shadow-sm">
+                        <span>Demander mon diagnostic gratuit (WhatsApp)</span>
+                    </button>
+                    <p class="text-xs text-slate-500">
+                        Déplacements dans tout Bruxelles — frais éventuels annoncés d'avance pour les zones éloignées.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ÉLÉGANT NOIR / ANTHRACITE ================= -->
+    <footer class="bg-hexo-dark text-white border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-9 border-b border-slate-800">
+                <div class="md:col-span-5 space-y-3.5">
+                    <a href="#accueil" class="inline-flex items-center gap-3">
+                        <div class="w-11 h-9 rounded-lg bg-white p-1 flex items-center justify-center">
+                            <svg viewBox="0 0 220 170" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M84 36V128M84 82H138M138 36V128" stroke="#2FA8E1" stroke-width="24" stroke-linecap="round"/>
+                                <path d="M84 34V128" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round"/>
+                                <path d="M84 36V128M84 82H128" stroke="#2FA8E1" stroke-width="24" stroke-linecap="round"/>
+                                <path d="M175 18C194 34 165 89 113 128C75 156 36 164 20 150" stroke="#FFFFFF" stroke-width="23" stroke-linecap="round"/>
+                                <path d="M101 35C140 11 176 9 186 25C199 45 165 96 113 131C60 166 19 166 14 143C10 126 28 94 61 64" stroke="#1E408A" stroke-width="15" stroke-linecap="round"/>
+                                <circle cx="163" cy="129" r="12" fill="#2FA8E1"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-white">
+                            Hexo<span class="text-hexo-light">.co</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Bruxelles · Impressions 3D, aide numérique &amp; réparations électroniques
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5 text-sm">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Pages</p>
+                    <a href="#accueil" class="block text-slate-300 hover:text-hexo-sky transition">Accueil</a>
+                    <a href="#impressions-3d" class="block text-slate-300 hover:text-hexo-sky transition">Impressions 3D</a>
+                    <a href="#aide-numerique" class="block text-slate-300 hover:text-hexo-sky transition">Aide Numérique</a>
+                    <a href="#reparations" class="block text-slate-300 hover:text-hexo-sky transition">Réparations</a>
+                </div>
+
+                <div class="md:col-span-4 space-y-3 text-sm">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Contact</p>
+                    <p id="footer-wa-display" class="text-slate-300 font-medium">+32 4XX XX XX XX</p>
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <button onclick="openContactModal('Contact depuis le footer')" class="px-4 py-2 rounded-xl bg-hexo-wa hover:brightness-95 text-white font-semibold text-xs transition">
+                            WhatsApp
+                        </button>
+                        <a id="footer-ig-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs transition border border-white/10">
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 Hexo.co — Service local indépendant à Bruxelles</p>
+                <p>Diagnostic gratuit · Pièces au prix réel</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALE WHATSAPP ================= -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-hexo-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full border border-hexo-border shadow-2xl overflow-hidden">
+            <div class="bg-hexo-dark text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg">Écrire à Hexo.co</h3>
+                    <p class="text-xs text-slate-300">Réponse rapide sur WhatsApp · Diagnostic gratuit</p>
+                </div>
+                <button onclick="closeContactModal()" class="text-slate-400 hover:text-white p-1" aria-label="Fermer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label for="modal-subject" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Objet</label>
+                    <input type="text" id="modal-subject" class="w-full rounded-xl border border-hexo-border bg-hexo-ice px-3.5 py-2.5 text-sm font-medium text-hexo-dark">
+                </div>
+                <div>
+                    <label for="modal-message" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Message</label>
+                    <textarea id="modal-message" rows="4" class="w-full rounded-xl border border-hexo-border bg-hexo-ice p-3.5 text-sm text-hexo-dark"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <button onclick="openWhatsAppFromModal()" class="py-3 px-4 rounded-xl bg-hexo-wa hover:brightness-95 text-white font-bold text-sm transition">
+                        Ouvrir WhatsApp
+                    </button>
+                    <button onclick="copyFromModal()" class="py-3 px-4 rounded-xl bg-hexo-dark hover:bg-hexo-royal text-white font-semibold text-sm transition">
+                        Copier le message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NOTIFICATION TOAST ================= -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-hexo-dark text-white px-5 py-3 rounded-2xl shadow-xl border border-hexo-light text-sm font-semibold flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-hexo-sky shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-text">Message copié !</span>
+    </div>
+
+    <!-- ================= CONFIGURATION & SCRIPT ================= -->
+    <script>
+        /**
+         * CONFIGURATION HEXO.CO (GitHub Pages)
+         * Modifiez simplement ces valeurs avant de publier votre fichier index.html.
+         */
+        const CONFIG = {
+            whatsappNumber: "32400000000", // Remplacez par votre vrai numéro au format international sans "+" ni espaces (ex: "32470123456")
+            whatsappDisplay: "+32 4XX XX XX XX",
+            instagramUrl: "https://instagram.com/",
+            instagramHandle: "@hexo.co",
+            city: "Bruxelles"
+        };
+
+        // Initialisation au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('hero-city').textContent = CONFIG.city;
+            document.getElementById('footer-wa-display').textContent = CONFIG.whatsappDisplay;
+            const igFooter = document.getElementById('footer-ig-link');
+            igFooter.href = CONFIG.instagramUrl;
+            igFooter.textContent = `Instagram (${CONFIG.instagramHandle})`;
+            document.getElementById('ig-examples-btn').href = CONFIG.instagramUrl;
+
+            render3DColorSwatches();
+            updateSliderUI(document.getElementById('hexo-price-slider').value);
+            handleRoute();
+        });
+
+        // 1. Routage multi-pages par hash (compatible GitHub Pages, 0 erreur 404)
+        const ROUTES = ['accueil', 'impressions-3d', 'aide-numerique', 'reparations'];
+
+        function handleRoute() {
+            const raw = window.location.hash.replace('#', '').trim();
+            if (raw === 'nos-services' || raw === 'tarification') {
+                activatePage('accueil', false);
+                setTimeout(() => {
+                    const target = document.getElementById(raw);
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                }, 40);
+                return;
+            }
+            const route = ROUTES.includes(raw) ? raw : 'accueil';
+            activatePage(route, true);
+        }
+
+        function activatePage(route, scrollTop = true) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const page = document.getElementById('page-' + route);
+            if (page) page.classList.add('active');
+
+            ROUTES.forEach(r => {
+                const nav = document.getElementById('nav-' + r);
+                const mnav = document.getElementById('mnav-' + r);
+                if (nav) {
+                    nav.className = (r === route)
+                        ? 'nav-link px-4 py-2 rounded-xl text-sm font-semibold transition bg-hexo-dark text-white shadow-sm'
+                        : 'nav-link px-4 py-2 rounded-xl text-sm font-semibold transition text-slate-600 hover:text-hexo-dark hover:bg-white';
+                }
+                if (mnav) {
+                    mnav.className = (r === route)
+                        ? 'mnav-link block px-4 py-3 rounded-xl text-sm font-semibold bg-hexo-dark text-white'
+                        : 'mnav-link block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-hexo-soft';
+                }
+            });
+
+            if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('hashchange', handleRoute);
+
+        // 2. Menu mobile
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            document.getElementById('burger-open').classList.toggle('hidden');
+            document.getElementById('burger-close').classList.toggle('hidden');
+        }
+
+        // 3. Curseur interactif hybride
+        const PRICING_SERVICES = {
+            aide: { label: 'Aide numérique', ref: 50, note: '' },
+            ecran: { label: "Réparation d'écran (main-d'œuvre)", ref: 100, note: "Note : + pièce détachée au prix réel (ex. ~50 €), toujours validée avant l'intervention." },
+            diag: { label: 'Diagnostic express', ref: 50, note: 'Chez Hexo.co, le diagnostic initial est toujours offert (0 €).' },
+            print3d: { label: 'Petite impression 3D', ref: 20, note: '' }
+        };
+        let activePricingKey = 'aide';
+
+        function selectPricingService(key, btnEl) {
+            activePricingKey = key;
+            document.querySelectorAll('.pricing-pill').forEach(b => {
+                b.className = 'pricing-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-hexo-ice text-slate-700 border-hexo-border hover:border-hexo-light';
+            });
+            btnEl.className = 'pricing-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-hexo-dark text-white border-hexo-dark shadow-sm';
+
+            const slider = document.getElementById('hexo-price-slider');
+            if (key === 'diag') {
+                slider.value = 0;
+            } else if (slider.value === '0') {
+                slider.value = 60;
+            }
+            updateSliderUI(slider.value);
+        }
+
+        function setSliderValue(val) {
+            const slider = document.getElementById('hexo-price-slider');
+            slider.value = val;
+            updateSliderUI(val);
+        }
+
+        function updateSliderUI(rawVal) {
+            const pct = parseInt(rawVal, 10);
+            const svc = PRICING_SERVICES[activePricingKey];
+            const euro = Math.round((svc.ref * pct) / 100);
+
+            const noteEl = document.getElementById('pricing-note');
+            if (svc.note) {
+                noteEl.textContent = svc.note;
+                noteEl.classList.remove('hidden');
+            } else {
+                noteEl.classList.add('hidden');
+            }
+
+            if (activePricingKey === 'diag' && pct === 0) {
+                document.getElementById('slider-percent-display').textContent = '0 €';
+                document.getElementById('slider-euro-display').textContent = 'Offert';
+                document.getElementById('slider-tier-badge').textContent = 'Toujours offert chez Hexo.co';
+                document.getElementById('slider-compare-badge').textContent = `vs ~${svc.ref} € ailleurs`;
+                document.getElementById('slider-tier-desc').textContent = 'Je regarde ce qui ne va pas et je vous explique la solution avant tout engagement.';
+                return;
+            }
+
+            document.getElementById('slider-percent-display').textContent = `${pct} %`;
+            document.getElementById('slider-euro-display').textContent = `${euro} €`;
+            document.getElementById('slider-compare-badge').textContent = `vs ~${svc.ref} € ailleurs`;
+
+            let tier = '';
+            let desc = '';
+            if (pct <= 35) {
+                tier = 'Coup de pouce';
+                desc = 'Petit budget, étudiant ou premier essai : aucun souci.';
+            } else if (pct <= 70) {
+                tier = 'Tarif accessible';
+                desc = "L'équilibre habituel, pratique et apprécié.";
+            } else if (pct <= 100) {
+                tier = 'Tarif de référence';
+                desc = "Proche du prix habituel d'un indépendant local.";
+            } else {
+                tier = 'Tarif de soutien';
+                desc = "Un coup de pouce en plus pour soutenir l'atelier et mes projets.";
+            }
+            document.getElementById('slider-tier-badge').textContent = tier;
+            document.getElementById('slider-tier-desc').textContent = desc;
+        }
+
+        function sendSliderWhatsApp() {
+            const pct = document.getElementById('hexo-price-slider').value;
+            const svc = PRICING_SERVICES[activePricingKey];
+            const euro = Math.round((svc.ref * parseInt(pct, 10)) / 100);
+            const msg = `Bonjour Hexo.co, je vous contacte pour : ${svc.label} (repère main-d'œuvre : ${pct} %, soit environ ${euro} €). Pouvons-nous en discuter ?`;
+            openContactModal(svc.label, msg);
+        }
+
+        // 4. Configurateur 3D dynamique
+        const FILAMENT_DATA = {
+            PLA: [
+                { name: 'Rouge', dot: 'bg-red-500' },
+                { name: 'Blanc', dot: 'bg-white border border-slate-300' },
+                { name: 'Noir', dot: 'bg-slate-900' },
+                { name: 'Multicolore', dot: 'bg-gradient-to-tr from-sky-400 via-purple-400 to-amber-400' }
+            ],
+            PETG: [
+                { name: 'Noir', dot: 'bg-slate-900' }
+            ],
+            SILK: [
+                { name: 'Multicolore', dot: 'bg-gradient-to-tr from-sky-400 via-pink-400 to-amber-300' }
+            ],
+            Bois: [
+                { name: 'Texture bois', dot: 'bg-amber-700' }
+            ]
+        };
+        let selected3DColor = 'Rouge';
+
+        function render3DColorSwatches() {
+            const fil = document.getElementById('f3d-filament').value;
+            const list = FILAMENT_DATA[fil] || [];
+            selected3DColor = list[0].name;
+            const container = document.getElementById('f3d-color-swatches');
+
+            container.innerHTML = list.map((c, idx) => `
+                <button type="button" onclick="select3DColor('${c.name}', this)"
+                    class="color-swatch inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition ${idx === 0 ? 'bg-hexo-dark text-white border-hexo-dark' : 'bg-hexo-ice text-slate-700 border-hexo-border hover:border-hexo-light'}">
+                    <span class="w-3.5 h-3.5 rounded-full ${c.dot}"></span>
+                    <span>${c.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function select3DColor(colorName, btnEl) {
+            selected3DColor = colorName;
+            document.querySelectorAll('.color-swatch').forEach(b => {
+                b.className = 'color-swatch inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-hexo-ice text-slate-700 border-hexo-border hover:border-hexo-light';
+            });
+            btnEl.className = 'color-swatch inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-hexo-dark text-white border-hexo-dark';
+        }
+
+        function submit3DRequest(mode) {
+            const fil = document.getElementById('f3d-filament').value;
+            const source = document.getElementById('f3d-source').value;
+            const link = document.getElementById('f3d-link').value.trim() || 'Non précisé';
+            const commune = document.getElementById('f3d-commune').value.trim() || 'À convenir';
+            const msg = `Bonjour Hexo.co, voici ma demande d'impression 3D :\n- Filament : ${fil}\n- Couleur : ${selected3DColor}\n- Source : ${source}\n- Modèle / détails : ${link}\n- Commune / retrait : ${commune}`;
+
+            if (mode === 'copy') {
+                copyToClipboard(msg, 'Récapitulatif 3D copié !');
+            } else {
+                openContactModal("Demande d'impression 3D", msg);
+            }
+        }
+
+        // 5. Sélecteur Aide Numérique
+        function submitAideRequest() {
+            const device = document.getElementById('aide-device').value;
+            const checks = Array.from(document.querySelectorAll('.aide-check:checked')).map(c => c.value);
+            const list = checks.length > 0 ? checks.join(', ') : 'Aide informatique générale';
+            const details = document.getElementById('aide-details').value.trim() || 'Aucun détail supplémentaire';
+            const commune = document.getElementById('aide-commune').value.trim() || 'À convenir';
+            const msg = `Bonjour Hexo.co, j'aurais besoin d'aide numérique :\n- Appareil : ${device}\n- Besoin(s) : ${list}\n- Détails : ${details}\n- Commune : ${commune}`;
+            openContactModal("Demande d'aide numérique", msg);
+        }
+
+        // 6. Diagnostic Réparations
+        function submitRepairRequest() {
+            const device = document.getElementById('rep-device').value;
+            const symptom = document.getElementById('rep-symptom').value;
+            const model = document.getElementById('rep-model').value.trim() || 'Non précisé';
+            const commune = document.getElementById('rep-commune').value.trim() || 'À convenir';
+            const msg = `Bonjour Hexo.co, je souhaite un diagnostic gratuit :\n- Appareil : ${device}\n- Symptôme : ${symptom}\n- Modèle : ${model}\n- Commune : ${commune}`;
+            openContactModal('Diagnostic gratuit — Réparation', msg);
+        }
+
+        // 7. Bouton Copier un message (Parents)
+        function copyParentMessage() {
+            const msg = "Salut ! J'ai trouvé Hexo.co à Bruxelles : ils font des réparations (écrans, batteries, PC), de l'aide informatique et des impressions 3D. Le diagnostic est gratuit, les pièces sont au prix réel et on choisit le prix de la main-d'œuvre.";
+            copyToClipboard(msg, 'Message copié !');
+            const label = document.getElementById('btn-copy-parents-text');
+            label.textContent = 'Message copié !';
+            setTimeout(() => { label.textContent = 'Copier un message'; }, 2500);
+        }
+
+        // 8. Modale WhatsApp & Presse-papiers
+        function openContactModal(subject, message) {
+            document.getElementById('modal-subject').value = subject || 'Contact Hexo.co';
+            document.getElementById('modal-message').value = message || `Bonjour Hexo.co, je vous contacte au sujet de : ${subject}.`;
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+
+        function openWhatsAppFromModal() {
+            const text = encodeURIComponent(document.getElementById('modal-message').value);
+            const phone = (CONFIG.whatsappNumber || '').replace(/\D/g, '');
+            const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyFromModal() {
+            copyToClipboard(document.getElementById('modal-message').value, 'Message copié !');
+            closeContactModal();
+        }
+
+        function copyToClipboard(text, toastMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(toastMsg);
+            } catch (err) {
+                showToast('Copie impossible automatiquement.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+    </script>
+</body>
+</html>
